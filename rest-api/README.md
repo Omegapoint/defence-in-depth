@@ -1,7 +1,7 @@
 This repo demonstrates the patterns and concepts for REST APIs from
 https://omegapoint.se/defence-in-depth-secure-apis
 
-DEMO:
+The `products-api` project implements all defence layers, with tests in `tests/products-api-tests`:
 1. Validate request
 2. Validate token
 3. Transform token
@@ -10,7 +10,6 @@ DEMO:
 6. Validate permissions to access data
 7. Domain Driven Security
 8. Secrets
-9. Complete + Tests
 
 Note that tests in this repo aim to highlight that security is part of your domain and non-functional requirements. Thus we should identify requirements, test cases and add tests to prove that our defence layers work as expected, according to the simple access model requirement "All Product API endpoints require that a client shall only access products for a given market". 
 
@@ -35,11 +34,11 @@ Also note that the system tests we added can be run against the production envir
 
 Run all unit tests with
 
-`dotnet test tests\9-complete-with-all-defence-layers-tests\CompleteWithAllDefenceLayers.Test.csproj --filter "FullyQualifiedName~Unit"`
+`dotnet test tests\products-api-tests\CompleteWithAllDefenceLayers.Test.csproj --filter "FullyQualifiedName~Unit"`
 
 Run all system tests with
 
-`dotnet test tests\9-complete-with-all-defence-layers-tests\CompleteWithAllDefenceLayers.Test.csproj --filter "FullyQualifiedName~System"`
+`dotnet test tests\products-api-tests\CompleteWithAllDefenceLayers.Test.csproj --filter "FullyQualifiedName~System"`
 
 Note that for system tests the token service (at https://localhost:4000) and the API (at https://localhost:5000) need to be started.
 
